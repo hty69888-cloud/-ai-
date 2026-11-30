@@ -22,8 +22,6 @@ pnpm-debug.log*
 *.njsproj
 *.sln
 *.sw?
-**/.claude/settings.local.json
-**/.claude/
 
 # ---------- 系统文件 ----------
 .DS_Store
@@ -50,7 +48,6 @@ __screenshots__/
 *.timestamp-*-*.mjs
 
 # Claude Code 本地设置
-**/.claude/settings.local.json
 **/.claude/
 
 # 前端子仓库的历史（父仓库统一管理时使用）
