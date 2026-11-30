@@ -1,0 +1,201 @@
+// 登录 / 注册卡片的公共样式（奶龙黄卡通风格）
+// login.vue 与 register.vue 都 @use 这个文件，改这里两边一起生效。
+//
+// 选择器说明：输入框相关的规则写成 .auth-form.el-form（el-form 本来就带这两个类），
+// 是为了让权重高过父级布局（AuthLayout .right-section）里可能存在的表单默认样式；
+// hover 必须带 :not(.is-focus)，否则鼠标悬停时会把聚焦的黄圈盖掉。
+
+/* 奶龙配色：主体黄 + 深色描边 + 眼睛绿 + 强调橙 */
+$nl-yellow: #ffd93b;
+$nl-yellow-deep: #f5b301;
+$nl-cream: #fff6d6;
+$nl-ink: #2b2a26;
+$nl-orange: #ff9f45;
+
+/* 卡片做成“贴纸”：奶油黄渐变 + 粗描边 + 硬阴影偏移 */
+.auth-card {
+  padding: 32px 34px 30px;
+  background: linear-gradient(168deg, #fffdf4 0%, $nl-cream 52%, #ffe9a3 100%);
+  border: 3px solid $nl-ink;
+  border-radius: 28px;
+  box-shadow:
+    8px 8px 0 rgba(43, 42, 38, 0.88),
+    0 24px 46px -24px rgba(43, 42, 38, 0.55);
+
+  /* 卡片内所有 Element Plus 组件的强调色统一跟着变黄 */
+  --el-color-primary: #{$nl-yellow-deep};
+  --el-color-primary-light-3: #f8c840;
+  --el-color-primary-light-5: #fad76a;
+  --el-color-primary-light-7: #fce49b;
+  --el-color-primary-light-8: #fdeec2;
+  --el-color-primary-light-9: #fef7e0;
+  --el-color-primary-dark-2: #d99b00;
+
+  .back-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 12px 5px 9px;
+    font-size: 13px;
+    font-weight: 600;
+    color: $nl-ink;
+    text-decoration: none;
+    cursor: pointer;
+    background-color: rgba(255, 255, 255, 0.72);
+    border: 2px solid $nl-ink;
+    border-radius: 999px;
+    transition:
+      transform 0.14s ease,
+      background-color 0.14s ease;
+
+    .icon {
+      font-size: 14px;
+    }
+
+    &:hover {
+      background-color: #fff;
+      transform: translateX(-2px);
+    }
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: $nl-ink;
+    /* 贴纸感的黄色错位投影 */
+    text-shadow: 2px 2px 0 rgba(245, 179, 1, 0.55);
+  }
+
+  .card-subtitle {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: #8a7a54;
+  }
+}
+
+/* ---------------- 表单 ---------------- */
+.auth-form.el-form {
+  margin-top: 26px;
+
+  // 表单项间距收紧一点，整体更紧凑
+  :deep(.el-form-item) {
+    margin-bottom: 20px;
+  }
+
+  :deep(.el-form-item__label) {
+    padding-bottom: 6px;
+    font-weight: 700;
+    color: #5c4f33;
+  }
+
+  /* 输入框：奶白底 + 深色描边，聚焦时亮黄色光圈 */
+  :deep(.el-input__wrapper) {
+    padding: 5px 14px;
+    background-color: #fffdf7;
+    border: 2px solid $nl-ink;
+    border-radius: 14px;
+    box-shadow: none;
+  }
+
+  :deep(.el-input__wrapper:hover:not(.is-focus)) {
+    border-color: $nl-ink;
+    box-shadow: none;
+  }
+
+  :deep(.el-input__wrapper.is-focus) {
+    border-color: $nl-ink;
+    box-shadow: 0 0 0 4px rgba(245, 179, 1, 0.35);
+  }
+
+  :deep(.el-input__inner) {
+    color: $nl-ink;
+    font-weight: 500;
+  }
+
+  :deep(.el-input__inner::placeholder) {
+    color: #bdac83;
+  }
+
+  /* 复选框：勾选后是奶龙黄 + 深色对勾 */
+  :deep(.el-checkbox__inner) {
+    border: 2px solid $nl-ink;
+    border-radius: 4px;
+    background-color: #fffdf7;
+  }
+
+  /* 选中态要显式覆盖，否则会被上面的描边样式压掉 */
+  :deep(.el-checkbox__input.is-checked .el-checkbox__inner) {
+    background-color: $nl-yellow;
+    border-color: $nl-ink;
+
+    &::after {
+      border-color: $nl-ink;
+    }
+  }
+
+  :deep(.el-checkbox__label) {
+    font-weight: 600;
+    color: #5c4f33;
+  }
+
+  .form-extra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  /* 按钮：厚描边 + 硬阴影，按下会“陷”下去 */
+  .submit-btn {
+    width: 100%;
+    height: 50px;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: $nl-ink;
+    background: linear-gradient(180deg, #ffe066 0%, #ffd02d 55%, $nl-yellow-deep 100%);
+    border: 2.5px solid $nl-ink;
+    border-radius: 16px;
+    box-shadow: 4px 4px 0 rgba(43, 42, 38, 0.85);
+    transition:
+      transform 0.14s ease,
+      box-shadow 0.14s ease,
+      background 0.14s ease;
+
+    &:hover,
+    &:focus {
+      color: $nl-ink;
+      background: linear-gradient(180deg, #ffe98c 0%, #ffd847 55%, #f8bb0c 100%);
+      border-color: $nl-ink;
+    }
+
+    &:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 rgba(43, 42, 38, 0.85);
+    }
+  }
+}
+
+/* ---------------- 卡片底部 ---------------- */
+.card-foot {
+  margin: 22px 0 0;
+  font-size: 14px;
+  text-align: center;
+  color: #8a7a54;
+}
+
+/* 链接：荧光笔划重点的效果，比单纯改个颜色更有卡通感 */
+.link {
+  font-weight: 700;
+  color: $nl-ink;
+  text-decoration: none;
+  cursor: pointer;
+  background: linear-gradient(transparent 58%, rgba(255, 217, 59, 0.85) 58%);
+  border-radius: 3px;
+
+  &:hover {
+    background: linear-gradient(transparent 58%, $nl-orange 58%);
+  }
+}

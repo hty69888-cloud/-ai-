@@ -1,0 +1,58 @@
+# ---------- 依赖与构建产物 ----------
+node_modules/
+dist/
+dist-ssr/
+target/
+*.class
+
+# ---------- 日志 ----------
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ---------- 编辑器 / IDE ----------
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.iml
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+**/.claude/settings.local.json
+**/.claude/
+
+# ---------- 系统文件 ----------
+.DS_Store
+Thumbs.db
+
+# ---------- 本地配置与密钥 ----------
+*.local
+.env
+.env.*
+application-local.yml
+
+# 前端内嵌的 Mock 服务上传目录 & 后端的运行时上传目录
+mock-server/uploads/
+后端代码/mental-health-backend/uploads/
+
+# ---------- 编辑器工具 / 工作区数据 ----------
+.workbuddy/
+.eslintcache
+*.tsbuildinfo
+test-results/
+playwright-report/
+coverage/
+__screenshots__/
+*.timestamp-*-*.mjs
+
+# Claude Code 本地设置
+**/.claude/settings.local.json
+**/.claude/
+
+# 前端子仓库的历史（父仓库统一管理时使用）
+.git-backup/
+code/ai-vue/.git-backup/

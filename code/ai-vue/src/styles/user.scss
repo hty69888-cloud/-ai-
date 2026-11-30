@@ -1,0 +1,56 @@
+// 用户端通用样式（Home / Diary / Articles / Profile 共用）
+$nl-yellow: #ffd93b;
+$nl-ink: #2b2a26;
+$nl-cream: #fffdf4;
+$nl-line: #ece5d2;
+$nl-muted: #8a8577;
+
+.u-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 24px 56px;
+}
+
+.u-card {
+  background: #fff;
+  border: 1px solid $nl-line;
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 6px 18px rgba(74, 60, 20, 0.05);
+}
+
+.u-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  color: $nl-ink;
+  letter-spacing: 0.2px;
+}
+
+.u-sub {
+  margin: 6px 0 0;
+  color: $nl-muted;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.u-muted {
+  color: $nl-muted;
+  font-size: 13px;
+}
+
+.u-grid {
+  display: grid;
+  gap: 16px;
+}
+
+@media (max-width: 640px) {
+  .u-page {
+    padding: 16px 14px 40px;
+  }
+
+  .u-card {
+    padding: 16px;
+    border-radius: 16px;
+  }
+}

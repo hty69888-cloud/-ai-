@@ -1,0 +1,329 @@
+/* ================================================================== *
+ * 奶龙黄 · 全站 Element Plus 主题
+ *
+ * 在 element-plus/dist/index.css 之后引入（见 main.js），用户端与管理端
+ * 共用同一套暖色变量，避免「用户端黄色温馨、管理端蓝白后台」的割裂感。
+ *
+ * 配色思路：
+ *   - --el-color-primary 用「深琥珀」而不是亮黄：亮黄在白底上做文字、
+ *     图标、链接会看不清；深琥珀在白底可读，也仍是暖黄色系。
+ *   - 亮黄 #ffd93b 只出现在「有底色」的地方：主按钮、分页选中、
+ *     侧栏选中、复选框、标签，形成奶龙贴纸感。
+ *   - 外层背景奶油白 #fffdf4，卡片纯白，描边米色 #ece5d2，文字深墨。
+ * ================================================================== */
+
+:root {
+  /* ---------------- 主色 ---------------- */
+  --el-color-primary: #a9790a;
+  --el-color-primary-light-3: #d9a520;
+  --el-color-primary-light-5: #e8c25a;
+  --el-color-primary-light-7: #f2dc98;
+  --el-color-primary-light-8: #f7e9bd;
+  --el-color-primary-light-9: #fff6d6;
+  --el-color-primary-dark-2: #8a6405;
+
+  /* 状态色统一往暖里收一点，冷蓝不再出现 */
+  --el-color-success: #5ba86a;
+  --el-color-success-light-9: #eef8ee;
+  --el-color-warning: #e6a23c;
+  --el-color-warning-light-9: #fff6dd;
+  --el-color-danger: #d9534f;
+  --el-color-danger-light-9: #fdf0ee;
+  --el-color-info: #a89e86;
+  --el-color-info-light-9: #f7f4ec;
+
+  /* ---------------- 文字与线条 ---------------- */
+  --el-text-color-primary: #2b2a26;
+  --el-text-color-regular: #6b6759;
+  --el-text-color-secondary: #8a8577;
+  --el-text-color-placeholder: #b3ab96;
+  --el-text-color-disabled: #c4bb9f;
+
+  --el-border-color: #e2d9bf;
+  --el-border-color-light: #ece5d2;
+  --el-border-color-lighter: #f2ecdc;
+  --el-border-color-extra-light: #faf6e9;
+  --el-border-color-dark: #d3c8a9;
+  --el-border-color-darker: #bfb394;
+
+  --el-bg-color: #fffdf7;
+  --el-bg-color-page: #fffdf4;
+  --el-bg-color-overlay: #fffdf7;
+  --el-fill-color-blank: #fff;
+  --el-fill-color: #f7f1e0;
+  --el-fill-color-light: #faf5e6;
+  --el-fill-color-lighter: #fffaf0;
+  --el-fill-color-extra-light: #fffdf4;
+  --el-fill-color-dark: #efe7d0;
+
+  /* ---------------- 形状 ---------------- */
+  --el-border-radius-base: 10px;
+  --el-border-radius-small: 7px;
+  --el-border-radius-round: 999px;
+  --el-box-shadow-light: 0 6px 18px rgba(74, 60, 20, 0.07);
+  --el-box-shadow: 0 10px 26px rgba(74, 60, 20, 0.12);
+  --el-disabled-bg-color: #f7f3e8;
+  --el-disabled-border-color: #e2d9bf;
+
+  /* ---------------- 组件变量 ---------------- */
+  --el-table-header-bg-color: #fff8e0;
+  --el-table-header-text-color: #7a6414;
+  --el-table-row-hover-bg-color: #fff9e4;
+  --el-table-border-color: #f0e9d6;
+  --el-table-text-color: #2b2a26;
+  --el-pagination-hover-color: #a9790a;
+  --el-dialog-border-radius: 20px;
+}
+
+/* ---------------- 按钮：亮黄底 + 深墨描边 + 硬阴影 ---------------- */
+.el-button {
+  font-weight: 600;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+
+/* 用 :where() 把选择器权重压到 (0,1,0)，让页面里的局部按钮样式
+   （登录卡片的渐变按钮、首页 hero 的墨黑按钮）能正常覆盖这里。 */
+.el-button--primary:where(:not(.is-plain):not(.is-text):not(.is-link):not(.is-disabled)) {
+  --el-button-bg-color: #ffd93b;
+  --el-button-border-color: #2b2a26;
+  --el-button-text-color: #2b2a26;
+  --el-button-hover-bg-color: #ffe275;
+  --el-button-hover-border-color: #2b2a26;
+  --el-button-hover-text-color: #2b2a26;
+  --el-button-active-bg-color: #f5b301;
+  --el-button-active-border-color: #2b2a26;
+  --el-button-active-text-color: #2b2a26;
+
+  border-width: 2px;
+  font-weight: 800;
+  box-shadow: 2px 2px 0 rgba(43, 42, 38, 0.55);
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 rgba(43, 42, 38, 0.55);
+  }
+}
+
+/* 次要按钮：奶白底、hover 泛黄 */
+.el-button:not(.el-button--primary):not(.is-text):not(.is-link):not(.is-disabled):hover {
+  background-color: #fff6d6;
+  border-color: #e0c877;
+  color: #2b2a26;
+}
+
+/* plain / text 变体用深琥珀文字，白底可读 */
+.el-button.is-plain,
+.el-button.is-text,
+.el-button.is-link {
+  color: #8a6405;
+}
+
+/* 禁用态必须是「浅米底 + 暖灰字」：默认会拿主色做浅色混合，
+   黄底白字几乎看不清（聊天页未输入时的发送按钮就是这种状态）。 */
+.el-button.is-disabled,
+.el-button.is-disabled:hover {
+  --el-button-disabled-bg-color: #f7f3e8;
+  --el-button-disabled-border-color: #e2d9bf;
+  --el-button-disabled-text-color: #b3ab96;
+  background-color: #f7f3e8;
+  border-color: #e2d9bf;
+  color: #b3ab96;
+  box-shadow: none;
+  transform: none;
+}
+
+/* ---------------- 表单控件 ---------------- */
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner,
+.el-date-editor .el-range__inner {
+  border-radius: 10px;
+  background-color: #fffdf7;
+}
+
+.el-input__wrapper:hover:not(.is-focus),
+.el-select__wrapper:hover:not(.is-focused) {
+  box-shadow: 0 0 0 1px #e6cf6d inset;
+}
+
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused,
+.el-textarea__inner:focus {
+  box-shadow: 0 0 0 1px #e0ad13 inset, 0 0 0 3px rgba(255, 217, 59, 0.32);
+}
+
+.el-input__inner::placeholder,
+.el-textarea__inner::placeholder {
+  color: #b3ab96;
+}
+
+.el-form-item__label {
+  color: #6b5a13;
+  font-weight: 600;
+}
+
+/* 复选 / 单选 / 开关：亮黄 + 深墨勾 */
+.el-checkbox__input.is-checked .el-checkbox__inner,
+.el-radio__input.is-checked .el-radio__inner {
+  background-color: #ffd93b;
+  border-color: #2b2a26;
+}
+
+.el-checkbox__input.is-checked .el-checkbox__inner::after {
+  border-color: #2b2a26;
+}
+
+.el-radio__input.is-checked .el-radio__inner::after {
+  background-color: #2b2a26;
+}
+
+.el-checkbox__label,
+.el-radio__label {
+  color: #6b6759;
+}
+
+.el-switch.is-checked .el-switch__core {
+  background-color: #f5b301;
+  border-color: #d99b00;
+}
+
+.el-slider__bar,
+.el-progress-bar__inner {
+  background-color: #f5b301;
+}
+
+/* ---------------- 表格 ---------------- */
+.el-table {
+  th.el-table__cell {
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+
+  .el-table__row:hover > td.el-table__cell {
+    background-color: #fff9e4;
+  }
+}
+
+.el-table__empty-block {
+  background-color: #fffdf7;
+}
+
+/* ---------------- 标签 / 分页 ---------------- */
+.el-tag {
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.el-pagination {
+  --el-pagination-button-color: #8a8577;
+  --el-pagination-button-bg-color: #fffdf7;
+
+  .el-pager li,
+  .btn-prev,
+  .btn-next {
+    border-radius: 9px;
+  }
+
+  .el-pager li.is-active {
+    background-color: #ffd93b;
+    color: #2b2a26;
+    font-weight: 800;
+    border: 2px solid #2b2a26;
+    box-shadow: 2px 2px 0 rgba(43, 42, 38, 0.55);
+  }
+}
+
+/* ---------------- 弹层 ---------------- */
+.el-dialog {
+  border: 1px solid #ece5d2;
+  box-shadow: 0 20px 48px rgba(74, 60, 20, 0.18);
+  overflow: hidden;
+}
+
+.el-dialog__header {
+  margin-right: 0;
+  padding: 16px 22px;
+  background: #fff8e0;
+  border-bottom: 1px solid #f0e9d6;
+}
+
+.el-dialog__title {
+  color: #2b2a26;
+  font-weight: 800;
+}
+
+.el-dialog__body {
+  color: #6b6759;
+}
+
+.el-dialog__footer {
+  border-top: 1px solid #f2ecdc;
+  padding: 14px 22px;
+}
+
+.el-message-box {
+  border: 1px solid #ece5d2;
+  border-radius: 18px;
+}
+
+.el-dropdown-menu__item:not(.is-disabled):hover,
+.el-select-dropdown__item.is-hovering {
+  background-color: #fff6d6;
+  color: #2b2a26;
+}
+
+.el-select-dropdown__item.is-selected {
+  color: #8a6405;
+  font-weight: 700;
+}
+
+.el-popper.is-light {
+  border-color: #ece5d2;
+}
+
+/* ---------------- 其他 ---------------- */
+.el-card,
+.el-drawer {
+  border-radius: 18px;
+}
+
+.el-breadcrumb__inner,
+.el-link--primary {
+  color: #8a6405;
+}
+
+.el-loading-spinner .path {
+  stroke: #f5b301;
+}
+
+.el-message {
+  border-radius: 12px;
+  border-color: #ece5d2;
+}
+
+/* 滚动条也换成奶油色 */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e6d9a8;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d9c47f;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
