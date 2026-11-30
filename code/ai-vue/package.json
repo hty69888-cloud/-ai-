@@ -9,6 +9,7 @@
     "dev:all": "run-p mock dev",
     "build": "vite build",
     "preview": "vite preview",
+    "serve:dist": "node serve-dist.mjs",
     "test:unit": "vitest",
     "test:e2e": "playwright test",
     "lint": "run-s \"lint:*\"",
